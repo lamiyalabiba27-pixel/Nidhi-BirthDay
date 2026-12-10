@@ -1,1 +1,154 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nidhi</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #080808, #241020, #080808);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #ffb6cf;
+  font-size: 30px;
+}
+
+.photo {
+  width: 220px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid #e99ab7;
+  box-shadow: 0 0 25px #a53d70;
+  margin: 15px auto;
+}
+
+.message {
+  min-height: 130px;
+  font-size: 19px;
+  line-height: 1.8;
+  color: #f6dce8;
+  margin: 20px 0;
+  animation: appear 1s ease;
+}
+
+button {
+  background: #d94c83;
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.footer {
+  color: #d9a8bd;
+  font-size: 14px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday 🎂</h1>
+
+<img class="photo" src="nidhi.jpg" alt="Nidhi">
+
+<div class="message" id="message">
+Some memories never fade...
+</div>
+
+<button id="next" onclick="nextMessage()">
+Start ❤️
+</button>
+
+<div class="footer">
+A message from Tafsir Sani
+</div>
+
+</div>
+
+<script>
+const messages = [
+  "Kemon acho? Asha kori bhalo acho.",
+
+  "Aaj tomar birthday. Tai kichu kotha bolar chilo.",
+
+  "Ek shomoy tomake onek bhalobeshechilam. Tomar sathe katano shomoygulo amar jiboner ekta ongsho hoye thakbe.",
+
+  "Kichu smriti shundor, abar kichu smriti koshto dey. Tobuo shob kichu theke onek kichu shikhechi.",
+
+  "Hoyto amader golpota emon howar kotha chilo na. Kintu shob kichu mene niye samne egote hoy.",
+
+  "Ami chai tumi jibone onek bhalo thako. Allah tomar prottekta shopno puron korun.",
+
+  "Happy Birthday, Nidhi. Always stay happy. ❤️",
+
+  "This is my last birthday wish to you. Goodbye..."
+];
+
+let current = -1;
+
+function nextMessage() {
+  current++;
+
+  const message = document.getElementById("message");
+  const button = document.getElementById("next");
+
+  if (current < messages.length) {
+    message.style.animation = "none";
+    void message.offsetWidth;
+    message.style.animation = "appear 1s ease";
+    message.textContent = messages[current];
+
+    if (current === messages.length - 1) {
+      button.textContent = "The End ❤️";
+    } else {
+      button.textContent = "Next →";
+    }
+  } else {
+    message.textContent = "Some chapters end, but memories remain. ❤️";
+    button.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
+
